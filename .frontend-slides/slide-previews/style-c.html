@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lar Reparo · PorfirioDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* === FIXED STAGE BASE === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* === THEME: WORK-ORDER TICKET ON BLUEPRINT === */
+:root{--stage-bg:#071615;--slide-bg:#0f2a27;--paper:#f2ede2;--ink:#1d2523;--teal:#2dd4bf;--line:#5eead41a;--stamp:#0d9488}
+.slide{font-family:"IBM Plex Mono",monospace;color:#d8ebe6;
+  background:radial-gradient(ellipse at 20% 30%,#164e47 0%,transparent 60%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px,var(--slide-bg)}
+.meta{position:absolute;left:120px;top:96px;font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+h1{position:absolute;left:112px;top:220px;margin:0;font:400 196px/.9 "Instrument Serif",serif;letter-spacing:-.02em;color:#f5f2ea}
+h1 em{color:var(--teal)}
+.lead{position:absolute;left:122px;top:790px;width:760px;font-size:26px;line-height:1.55;color:#a9c7c0}
+.sig{position:absolute;left:122px;bottom:96px;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#7fa59d}
+.sig b{color:#f5f2ea;font-weight:500}
+/* the ticket */
+.ticket{position:absolute;left:1060px;top:120px;width:720px;height:840px;background:var(--paper);color:var(--ink);rotate:2.5deg;
+  box-shadow:0 40px 80px #0009;padding:48px 56px;
+  -webkit-mask:radial-gradient(circle 14px at 50% 0,#0000 98%,#000) 0 0/36px 100% repeat-x,linear-gradient(#000,#000);
+  -webkit-mask-composite:source-in}
+.ticket header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--ink);padding-bottom:18px;margin-top:10px}
+.ticket header span{font-size:18px;letter-spacing:.16em;text-transform:uppercase}
+.ticket header b{font:400 54px "Instrument Serif",serif}
+.row{display:grid;grid-template-columns:190px 1fr;padding:16px 0;border-bottom:1px dashed #1d252355;font-size:22px}
+.row dt{color:#6a746f;text-transform:uppercase;font-size:17px;letter-spacing:.1em;padding-top:4px}
+.row dd{margin:0;font-weight:500}
+.chk{margin:22px 0 0;padding:0;list-style:none;font-size:21px}
+.chk li{display:flex;gap:16px;padding:9px 0}
+.chk li::before{content:"✓";display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);font-weight:600;color:var(--stamp);flex:none}
+.chk .no::before{content:"";}
+.chk .no{color:#6a746f}
+.stamp{position:absolute;right:46px;bottom:64px;rotate:-14deg;border:5px solid var(--stamp);color:var(--stamp);padding:10px 26px;font:600 34px "IBM Plex Mono",monospace;letter-spacing:.14em;border-radius:8px;mix-blend-mode:multiply;opacity:.9}
+
+/* === MOTION: ticket slides in, stamp lands === */
+.r{opacity:0;animation:fade .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fade{from{opacity:0;translate:0 24px}to{opacity:1;translate:0}}
+.ticket{opacity:0;animation:tk 1s .35s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tk{from{opacity:0;translate:80px 160px;rotate:9deg}to{opacity:1;translate:0;rotate:2.5deg}}
+.chk li{opacity:0;animation:fade .5s forwards}
+.stamp{opacity:0;animation:stamp .45s 2.1s cubic-bezier(.5,1.8,.6,1) forwards}
+@keyframes stamp{from{opacity:0;scale:2.2}to{opacity:.9;scale:1}}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage">
+<section class="slide active">
+  <div class="meta r" style="animation-delay:.05s">PorfirioDev · Demonstrações</div>
+  <h1 class="r" style="animation-delay:.15s">Seu lar<br>em boas<br><em>mãos.</em></h1>
+  <p class="lead r" style="animation-delay:.5s">Lar Reparo: o sistema que leva a assistência técnica do pedido no site até o conserto com garantia.</p>
+  <div class="sig r" style="animation-delay:.7s"><b>Lar Reparo</b> — gestão de assistência técnica</div>
+
+  <article class="ticket">
+    <header><span>Ordem de serviço</span><b>Nº 0001</b></header>
+    <dl style="margin:8px 0 0">
+      <div class="row"><dt>Cliente</dt><dd>Lar Reparo</dd></div>
+      <div class="row"><dt>Serviço</dt><dd>Site público + sistema interno</dd></div>
+      <div class="row"><dt>Origem</dt><dd>Site · WhatsApp · Telefone · Fabricante</dd></div>
+      <div class="row"><dt>Garantia</dt><dd>90 dias</dd></div>
+    </dl>
+    <ul class="chk">
+      <li style="animation-delay:1.2s">Acompanhamento da OS pelo cliente</li>
+      <li style="animation-delay:1.35s">Agenda dos técnicos</li>
+      <li style="animation-delay:1.5s">Estoque de peças</li>
+      <li style="animation-delay:1.65s">Garantias e reembolso de fabricante</li>
+      <li class="no" style="animation-delay:1.8s">App do técnico</li>
+    </ul>
+    <div class="stamp">ESBOÇADO</div>
+  </article>
+</section>
+</div></div>
+<script>
+/* === STAGE SCALING === */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080),st=document.querySelector('.deck-stage');st.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
