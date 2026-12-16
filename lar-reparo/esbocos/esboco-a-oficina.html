@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lar Reparo — Esboço A · Oficina editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4efe6;--paper2:#ebe3d4;--ink:#1f1b16;--mut:#6b6257;--line:#d6cbb8;--terra:#c2502b;--terra2:#f6dccf;--moss:#3f5a3c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;line-height:1.02;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.tag{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:99px}
+/* header */
+header{border-bottom:1px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.logo{font:800 24px Fraunces,serif;text-decoration:none}
+.logo span{color:var(--terra)}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500}nav a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;padding:64px 0 56px;border-bottom:1px solid var(--ink)}
+.hero h1{font-size:clamp(48px,7vw,96px);font-weight:400}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero p{font-size:19px;color:var(--mut);max-width:30em;margin:26px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ticket{background:#fffdf8;border:1.5px solid var(--ink);padding:24px;position:relative;align-self:end;box-shadow:8px 8px 0 var(--ink)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-10px;top:50%;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.ticket::after{left:auto;right:-10px}
+.ticket h3{font-size:28px;margin:6px 0 2px}
+.ticket .row{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:10px 0;font-size:15px}
+.ticket .row:first-of-type{margin-top:16px}
+.ticket .st{color:var(--terra);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
+.facts div{padding:28px 0;border-right:1px solid var(--line);padding-left:28px}.facts div:first-child{padding-left:0}.facts div:last-child{border:0}
+.facts b{font:400 56px Fraunces,serif;display:block;line-height:1}.facts span{color:var(--mut)}
+/* services */
+section{padding:80px 0;border-bottom:1px solid var(--ink)}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:28px;margin-bottom:40px}
+.sh h2{font-size:clamp(36px,4.5vw,58px)}
+.list{border-top:1.5px solid var(--ink)}
+.item{display:grid;grid-template-columns:70px 1.2fr 2fr 140px;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:.2s}
+.item:hover{background:var(--paper2);padding-inline:14px}
+.item h3{font-size:30px;font-weight:400}.item p{margin:0;color:var(--mut)}.item b{text-align:right;font-weight:600}
+.item .mono{color:var(--terra)}
+/* duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
+.duo>div{padding:40px}.duo>div+div{border-left:1.5px solid var(--ink);background:var(--terra2)}
+.duo h3{font-size:36px;margin:12px 0 14px}.duo ul{margin:0;padding:0;list-style:none}.duo li{padding:10px 0;border-top:1px solid var(--line)}
+.stamps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stamps span{border:1.5px solid var(--terra);color:var(--terra);border-radius:50%;width:96px;height:96px;display:grid;place-items:center;text-align:center;font:600 13px Fraunces,serif;transform:rotate(-8deg)}
+.stamps span:nth-child(2){transform:rotate(5deg)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.steps div{padding:26px 22px 26px 0;border-right:1px solid var(--line)}.steps div+div{padding-left:22px}.steps div:last-child{border:0}
+.steps b{font:400 64px Fraunces,serif;color:var(--terra);display:block;line-height:1;margin-bottom:12px}
+.steps h3{font-size:22px;margin-bottom:6px}.steps p{margin:0;color:var(--mut);font-size:15px}
+/* track */
+.track{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.track h2{font-size:clamp(36px,4.5vw,58px)}
+form.tf{display:flex;gap:0;margin-top:24px}
+form.tf input{flex:1;font:500 18px "IBM Plex Mono",monospace;padding:0 16px;min-height:56px;border:1.5px solid var(--ink);background:#fffdf8;text-transform:uppercase}
+form.tf .btn{min-height:56px}
+.tl{list-style:none;margin:0;padding:0;border:1.5px solid var(--ink);background:#fffdf8}
+.tl li{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:16px 20px;border-bottom:1px dashed var(--line);align-items:center}
+.tl li:last-child{border:0}.tl li.off{color:#b5aa98}
+.tl li.now{background:var(--terra2)}.tl li.now b::after{content:" ●";color:var(--terra)}
+/* system preview */
+.sys{background:var(--ink);color:var(--paper)}
+.sys .sh h2{color:var(--paper)}
+.ledger{border:1px solid #4a4238}
+.ledger .hd,.ledger .r{display:grid;grid-template-columns:110px 1.3fr 1fr 1fr 150px 110px;gap:14px;padding:14px 18px;border-bottom:1px solid #3a342c;align-items:center}
+.ledger .hd{color:#a99e8c}
+.ledger .r:hover{background:#2a251f}
+.chip{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:3px 8px;justify-self:start}
+.c1{color:#f0b38f}.c2{color:#cbd8a4}.c3{color:#e9d27a}.c4{color:#9fc2d6}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #4a4238;border-bottom:0}
+.kp div{padding:22px;border-right:1px solid #4a4238}.kp div:last-child{border:0}
+.kp b{font:400 48px Fraunces,serif;display:block}.kp span{color:#a99e8c;font-size:14px}
+footer{padding:40px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){
+ nav{display:none}.hero,.track,.duo,.sh{grid-template-columns:1fr}.duo>div+div{border-left:0;border-top:1.5px solid var(--ink)}
+ .steps,.kp{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}.facts div{padding-left:0;border-right:0;border-bottom:1px solid var(--line)}
+ .item{grid-template-columns:50px 1fr}.item p,.item b{grid-column:2;text-align:left}
+ .ledger .hd{display:none}.ledger .r{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<span class="tag mono">Esboço A · Oficina editorial</span>
+<header><div class="wrap">
+ <a class="logo" href="#">Lar Reparo<span>.</span></a>
+ <nav><a href="#servicos">Serviços</a><a href="#autorizada">Autorizada</a><a href="#como">Como funciona</a><a href="#acompanhar">Acompanhar OS</a></nav>
+ <a class="btn" href="#acompanhar">Solicitar visita</a>
+</div></header>
+
+<main class="wrap">
+ <div class="hero">
+  <div>
+   <p class="mono" style="margin:0 0 18px;color:var(--terra)">Assistência técnica · em domicílio · desde 2009</p>
+   <h1>O conserto feito <em>com cuidado</em>, na sua casa.</h1>
+   <p>Fogão, geladeira, ar-condicionado e máquina de lavar. Técnico com hora marcada, orçamento antes de começar e 90 dias de garantia.</p>
+   <div class="cta"><a class="btn" href="#">Solicitar atendimento →</a><a class="btn ghost" href="#acompanhar">Acompanhar meu reparo</a></div>
+  </div>
+  <div class="ticket">
+   <span class="mono" style="color:var(--mut)">Ordem de serviço</span>
+   <h3>OS-4917</h3>
+   <span style="color:var(--mut)">Geladeira · Marca Boreal</span>
+   <div class="row"><span>Defeito</span><span>Não gela</span></div>
+   <div class="row"><span>Técnico</span><span>Camila Rocha</span></div>
+   <div class="row"><span>Visita</span><span>Qui., 18/12 · manhã</span></div>
+   <div class="row"><span>Situação</span><span class="st">Aguardando peça</span></div>
+  </div>
+ </div>
+ <div class="facts">
+  <div><b>48 h</b><span>prazo médio até a visita</span></div>
+  <div><b>90 dias</b><span>de garantia em todo conserto</span></div>
+  <div><b>3</b><span>marcas com credenciamento oficial</span></div>
+ </div>
+
+ <section id="servicos">
+  <div class="sh"><span class="mono">§ 01 — Serviços</span><h2>O que reparamos</h2></div>
+  <div class="list">
+   <div class="item"><span class="mono">01</span><h3>Ar-condicionado</h3><p>Não gela, pingando, higienização e instalação de split.</p><b>a partir de R$ 180</b></div>
+   <div class="item"><span class="mono">02</span><h3>Fogão</h3><p>Boca que não acende, forno frio, vazamento de gás.</p><b>a partir de R$ 120</b></div>
+   <div class="item"><span class="mono">03</span><h3>Geladeira</h3><p>Não gela, forma gelo, barulho no motor, vazamento.</p><b>a partir de R$ 160</b></div>
+   <div class="item"><span class="mono">04</span><h3>Micro-ondas</h3><p>Não esquenta, prato parado, painel sem resposta.</p><b>a partir de R$ 110</b></div>
+   <div class="item"><span class="mono">05</span><h3>Máquina de lavar</h3><p>Não centrifuga, vazando, erro no painel.</p><b>a partir de R$ 150</b></div>
+  </div>
+ </section>
+
+ <section id="autorizada">
+  <div class="sh"><span class="mono">§ 02 — Atendimento</span><h2>Duas formas de cuidar do seu aparelho</h2></div>
+  <div class="duo">
+   <div><span class="mono">Atendimento próprio</span><h3>Qualquer marca, com ou sem garantia.</h3>
+    <ul><li>Orçamento aprovado antes do serviço</li><li>Garantia Lar Reparo de 90 dias</li><li>Peças com nota fiscal</li><li>Pix ou cartão em até 6x</li></ul></div>
+   <div><span class="mono">Assistência autorizada</span><h3>Na garantia de fábrica, sem custo.</h3>
+    <p style="margin:0;color:var(--mut)">Somos credenciados pelos fabricantes abaixo. Basta ter a nota fiscal da compra.</p>
+    <div class="stamps"><span>Marca<br>Alfa</span><span>Marca<br>Boreal</span><span>Marca<br>Cerro</span></div></div>
+  </div>
+ </section>
+
+ <section id="como">
+  <div class="sh"><span class="mono">§ 03 — Processo</span><h2>Seu reparo em quatro etapas</h2></div>
+  <div class="steps">
+   <div><b>1</b><h3>Abra a OS</h3><p>Pelo site, WhatsApp ou telefone. O número chega na hora.</p></div>
+   <div><b>2</b><h3>Agendamos</h3><p>Manhã ou tarde. O técnico avisa quando sair.</p></div>
+   <div><b>3</b><h3>Orçamento</h3><p>Diagnóstico no local e aprovação pelo celular.</p></div>
+   <div><b>4</b><h3>Garantia</h3><p>Comprovante digital registrado no seu CPF.</p></div>
+  </div>
+ </section>
+
+ <section id="acompanhar" style="border-bottom:0">
+  <div class="track">
+   <div><span class="mono" style="color:var(--terra)">§ 04 — Acompanhar</span><h2 style="margin-top:14px">Onde está o meu conserto?</h2>
+    <p style="color:var(--mut)">Digite o número da OS que você recebeu. Experimente <b>OS-4917</b>.</p>
+    <form class="tf" onsubmit="event.preventDefault()"><input value="OS-4917" aria-label="Número da OS"><button class="btn">Consultar</button></form></div>
+   <ol class="tl">
+    <li><span class="mono">12/12 · 09:14</span><b>OS recebida pelo site</b><span>✓</span></li>
+    <li><span class="mono">13/12 · 10:02</span><b>Garantia validada com a Marca Boreal</b><span>✓</span></li>
+    <li><span class="mono">15/12 · 14:30</span><b>Visita: termostato com defeito</b><span>✓</span></li>
+    <li class="now"><span class="mono">15/12 · 16:45</span><b>Peça solicitada ao fabricante</b><span class="mono">agora</span></li>
+    <li class="off"><span class="mono">—</span><b>Conserto concluído</b><span></span></li>
+   </ol>
+  </div>
+ </section>
+</main>
+
+<section class="sys">
+ <div class="wrap">
+  <div class="sh"><span class="mono" style="color:#a99e8c">§ 05 — Sistema interno</span><h2>O livro de ordens da equipe</h2></div>
+  <div class="kp"><div><span>OS abertas (90 d)</span><b>312</b></div><div><span>Em andamento</span><b>47</b></div><div><span>Tempo médio</span><b>4,2 d</b></div><div><span>NPS</span><b>78</b></div></div>
+  <div class="ledger">
+   <div class="hd mono"><span>OS</span><span>Cliente</span><span>Equipamento</span><span>Modalidade</span><span>Situação</span><span>Valor</span></div>
+   <div class="r"><span class="mono">OS-4917</span><span>Mariana Costa</span><span>Geladeira</span><span>Autorizada</span><span class="chip c3">Aguard. peça</span><span>R$ 0</span></div>
+   <div class="r"><span class="mono">OS-4916</span><span>Bruno Ferreira</span><span>Ar-condicionado</span><span>Própria</span><span class="chip c4">Agendada</span><span>R$ 240</span></div>
+   <div class="r"><span class="mono">OS-4915</span><span>Elaine Gomes</span><span>Fogão</span><span>Própria</span><span class="chip c1">Aberta</span><span>R$ 150</span></div>
+   <div class="r"><span class="mono">OS-4914</span><span>Paulo Mendes</span><span>Micro-ondas</span><span>Autorizada</span><span class="chip c2">Concluída</span><span>R$ 0</span></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>Lar Reparo Assistência Técnica — empresa e dados fictícios para o esboço.</span><span>Seg. a sex., 8h–18h · Sáb., 8h–12h</span></div></footer>
+</body>
+</html>

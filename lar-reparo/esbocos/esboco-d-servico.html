@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lar Reparo — Esboço D · Serviço premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--soft:#f3f6f8;--line:#e3e9ee;--ink:#0e1b2a;--mut:#5f6f80;--pri:#0a5fd8;--pri2:#e8f1ff;--acc:#00b386;--acc2:#e3f8f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;font-weight:800}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.tag{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600}
+.topbar{background:var(--ink);color:#c9d3df;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;height:38px;align-items:center;gap:12px}
+header{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.logo i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--pri),#3b8bff);display:grid;place-items:center}
+.logo svg{width:20px;height:20px;color:#fff}
+nav{display:flex;gap:28px;font-weight:600;font-size:15px;color:var(--mut)}nav a:hover{color:var(--pri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;border:0;cursor:pointer;font-size:15px;box-shadow:0 8px 20px #0a5fd833}
+.btn:hover{background:#084fb5}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--soft),#fff)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-block:64px 80px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600}
+.badge b{background:var(--acc2);color:#00805f;border-radius:99px;padding:2px 10px;font-size:12px}
+.hero h1{font-size:clamp(40px,5.4vw,66px);margin:20px 0}
+.hero h1 span{color:var(--pri)}
+.hero p{font-size:19px;color:var(--mut);margin:0 0 30px;max-width:30em}
+.rating{display:flex;align-items:center;gap:14px;margin-top:30px}
+.faces{display:flex}.faces i{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;font:700 13px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#fff}
+.faces i:first-child{margin-left:0}
+.rating b{display:block}.rating small{color:var(--mut)}
+/* booking card */
+.book{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 30px 60px #0e1b2a14}
+.book h2{font-size:24px}.book>p{color:var(--mut);margin:6px 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tabs button{display:grid;place-items:center;gap:6px;padding:14px 6px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font:600 13px "Plus Jakarta Sans",sans-serif;color:var(--mut)}
+.tabs svg{width:28px;height:28px}
+.tabs button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mut)}
+.fld input,.fld select{font:500 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;background:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+.slots button{border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;background:#fff;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.slots button small{display:block;color:var(--mut);font-weight:500}
+.slots button.on{border-color:var(--pri);background:var(--pri);color:#fff}.slots button.on small{color:#d6e6ff}
+/* logos */
+.brands{border-block:1px solid var(--line)}
+.brands .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:26px;flex-wrap:wrap;color:#9aa8b6}
+.brands b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+section{padding:96px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 48px}
+.sh small{color:var(--pri);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.sh h2{font-size:clamp(32px,4vw,46px);margin:10px 0 12px}.sh p{color:var(--mut);font-size:18px;margin:0}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:10px;transition:.2s;background:#fff}
+.svc:hover{border-color:var(--pri);box-shadow:0 16px 40px #0a5fd814;transform:translateY(-3px)}
+.svc .ic{width:56px;height:56px;border-radius:16px;background:var(--pri2);display:grid;place-items:center}
+.svc svg{width:30px;height:30px;color:var(--pri)}
+.svc h3{font-size:19px}.svc p{margin:0;color:var(--mut);font-size:14.5px}
+.svc .ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:14px}
+.svc .ft b{color:var(--ink)}.svc .ft a{color:var(--pri);font-weight:700}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split>div{border-radius:24px;padding:40px}
+.split .a{background:var(--soft)}.split .b{background:linear-gradient(135deg,#0a3f91,#0a5fd8);color:#fff}
+.split h3{font-size:30px;margin:14px 0 12px}.split p{margin:0 0 18px}.split .b p{color:#cfe0ff}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.chk li{display:flex;gap:12px;align-items:center;font-weight:600}
+.chk li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.pillb{display:inline-block;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;background:#ffffff26}
+.split .a .pillb{background:var(--pri2);color:var(--pri)}
+/* track */
+.track{background:var(--soft)}
+.tgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.tcard{background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 50px #0e1b2a12}
+.thead{display:flex;justify-content:space-between;align-items:start;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.st{display:inline-block;background:#fff4e0;color:#b25e00;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:32px 1fr auto;gap:14px;padding:10px 0;position:relative;align-items:start}
+.steps li::after{content:"";position:absolute;left:15px;top:40px;bottom:-8px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--mut);font-size:14px;font-weight:700}
+.steps .ok .d{background:var(--acc);color:#fff}.steps .ok::after{background:var(--acc)}
+.steps .now .d{background:var(--pri);color:#fff;box-shadow:0 0 0 6px var(--pri2)}
+.steps b{display:block}.steps small{color:var(--mut)}.steps time{color:var(--mut);font-size:13px}
+/* app */
+.app{display:grid;grid-template-columns:220px 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #0e1b2a14}
+.app aside{background:var(--ink);color:#b6c2d0;padding:22px 14px;display:grid;gap:4px;align-content:start;font-size:14px}
+.app aside a{padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between}
+.app aside a.on{background:#ffffff14;color:#fff;font-weight:600}
+.app aside em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;padding:0 8px;font-size:12px}
+.app .m{padding:26px;background:#fbfcfd;display:grid;gap:18px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.kp small{color:var(--mut);font-weight:600}.kp b{display:block;font-size:28px;font-weight:800;margin-top:4px}
+.kp .up{color:var(--acc);font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:12px 14px;background:var(--soft)}
+td{padding:12px 14px;border-top:1px solid var(--line)}
+.p{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.p1{background:var(--pri2);color:var(--pri)}.p2{background:#fff4e0;color:#b25e00}.p3{background:var(--acc2);color:#00805f}.p4{background:#f0ebff;color:#6b3fd1}
+footer{background:var(--ink);color:#9aa8b6;padding:48px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){nav,.topbar{display:none}.hero .wrap,.split,.tgrid{grid-template-columns:1fr}.svcs,.kp{grid-template-columns:1fr 1fr}.app{grid-template-columns:1fr}.app aside{display:none}.scroll{overflow-x:auto}}
+</style>
+</head>
+<body>
+<span class="tag">Esboço D · Serviço premium</span>
+<div class="topbar"><div class="wrap"><span>Atendemos toda a Zona Sul e Centro · Seg. a sáb.</span><span>WhatsApp (11) 90000-0000</span></div></div>
+<header><div class="wrap">
+ <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Lar Reparo</a>
+ <nav><a href="#servicos">Serviços</a><a href="#garantia">Garantia de fábrica</a><a href="#acompanhar">Acompanhar OS</a><a href="#">Para empresas</a></nav>
+ <a class="btn" href="#agendar" style="min-height:44px">Agendar visita</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="badge"><b>Novo</b>Acompanhe seu reparo em tempo real</span>
+  <h1>Assistência técnica <span>com hora marcada</span> na sua casa.</h1>
+  <p>Técnicos certificados para fogão, geladeira, ar-condicionado e lavadora. Orçamento antes de começar e 90 dias de garantia.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#agendar">Agendar agora</a><a class="btn sec" href="#acompanhar">Já tenho uma OS</a></div>
+  <div class="rating"><div class="faces"><i style="background:#f59e0b">AP</i><i style="background:#0a5fd8">BC</i><i style="background:#00b386">GS</i><i style="background:#e11d48">LM</i></div>
+   <div><b>★★★★★ 4,9 de 5</b><small>mais de 2.300 atendimentos avaliados</small></div></div>
+ </div>
+ <div class="book" id="agendar">
+  <h2>Agende uma visita</h2><p>Leva menos de 1 minuto.</p>
+  <div class="tabs" id="tabs">
+   <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 5v2M8 13v3"/></svg>Geladeira</button>
+   <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/><rect x="7" y="12" width="10" height="6" rx="1"/></svg>Fogão</button>
+   <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="9" rx="2"/><path d="M7 17v2M12 17v3M17 17v2"/></svg>Ar-cond.</button>
+   <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/></svg>Lavadora</button>
+  </div>
+  <div class="f2">
+   <label class="fld">Marca<select><option>Marca Boreal</option><option>Marca Alfa</option><option>Outra</option></select></label>
+   <label class="fld">Na garantia?<select><option>Sim, tenho a nota</option><option>Não</option></select></label>
+   <label class="fld" style="grid-column:1/-1">O que está acontecendo?<input value="Não está gelando"></label>
+  </div>
+  <div class="slots" id="slots"><button>Qui. 18<small>manhã</small></button><button class="on">Qui. 18<small>tarde</small></button><button>Sex. 19<small>manhã</small></button><button>Sex. 19<small>tarde</small></button></div>
+  <button class="btn" style="width:100%">Confirmar pelo WhatsApp</button>
+ </div>
+</div></div>
+
+<div class="brands"><div class="wrap"><span style="font-size:14px;font-weight:600">Assistência autorizada oficial:</span><b>MARCA ALFA</b><b>Marca Boreal</b><b>CERRO</b><span style="font-size:14px">+ todas as marcas no atendimento próprio</span></div></div>
+
+<section id="servicos"><div class="wrap">
+ <div class="sh"><small>Serviços</small><h2>Conserto completo para os aparelhos da sua casa</h2><p>Diagnóstico no local, peças com nota e preço claro desde o início.</p></div>
+ <div class="svcs">
+  <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="9" rx="2"/><path d="M7 17v2M12 17v3M17 17v2"/></svg></div><h3>Ar-condicionado</h3><p>Não gela, pingando, higienização e instalação.</p><div class="ft"><span>a partir de <b>R$ 180</b></span><a href="#">Agendar →</a></div></div>
+  <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/><rect x="7" y="12" width="10" height="6" rx="1"/></svg></div><h3>Fogão e forno</h3><p>Boca, forno, acendimento e vazamento de gás.</p><div class="ft"><span>a partir de <b>R$ 120</b></span><a href="#">Agendar →</a></div></div>
+  <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M8 5v2M8 13v3"/></svg></div><h3>Geladeira</h3><p>Não gela, gelo excessivo, motor e vazamento.</p><div class="ft"><span>a partir de <b>R$ 160</b></span><a href="#">Agendar →</a></div></div>
+  <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/></svg></div><h3>Máquina de lavar</h3><p>Centrifugação, vazamento e erro no painel.</p><div class="ft"><span>a partir de <b>R$ 150</b></span><a href="#">Agendar →</a></div></div>
+ </div>
+</div></section>
+
+<section id="garantia" style="padding-top:0"><div class="wrap"><div class="split">
+ <div class="a"><span class="pillb">Atendimento próprio</span><h3>Qualquer marca, com ou sem garantia</h3><p style="color:var(--mut)">Você aprova o orçamento antes e paga como preferir.</p>
+  <ul class="chk"><li>Garantia Lar Reparo de 90 dias</li><li>Peças com nota fiscal</li><li>Pix ou cartão em até 6x</li></ul></div>
+ <div class="b"><span class="pillb">Assistência autorizada</span><h3>Na garantia de fábrica? Conserto sem custo.</h3><p>Somos credenciados pela Marca Alfa, Marca Boreal e Marca Cerro. Validamos a garantia direto com o fabricante.</p>
+  <ul class="chk"><li>Peça original enviada pela marca</li><li>Só precisa da nota fiscal da compra</li></ul></div>
+</div></div></section>
+
+<section class="track" id="acompanhar"><div class="wrap"><div class="tgrid">
+ <div><div class="sh" style="text-align:left;margin:0"><small>Acompanhe</small><h2>Saiba exatamente em que pé está o seu conserto</h2><p>Informe o número da OS e veja cada etapa, com data e nome do técnico.</p></div>
+  <div style="display:flex;gap:8px;margin-top:24px"><label class="fld" style="flex:1"><input value="OS-4917" aria-label="Número da OS"></label><button class="btn">Consultar</button></div></div>
+ <div class="tcard">
+  <div class="thead"><div><b style="font-size:20px">OS-4917 · Geladeira</b><br><small style="color:var(--mut)">Marca Boreal · garantia de fábrica</small></div><span class="st">Aguardando peça</span></div>
+  <ol class="steps">
+   <li class="ok"><span class="d">✓</span><div><b>Chamado recebido</b><small>Aberto pelo site</small></div><time>12/12</time></li>
+   <li class="ok"><span class="d">✓</span><div><b>Visita realizada</b><small>Camila Rocha · termostato com defeito</small></div><time>15/12</time></li>
+   <li class="now"><span class="d">3</span><div><b>Peça solicitada ao fabricante</b><small>Previsão de chegada: 19/12</small></div><time>15/12</time></li>
+   <li><span class="d">4</span><div><b>Conserto e garantia</b><small>Comprovante enviado no WhatsApp</small></div><time>—</time></li>
+  </ol>
+ </div>
+</div></div></section>
+
+<section><div class="wrap">
+ <div class="sh"><small>Sistema interno</small><h2>Toda a operação em um só lugar</h2><p>OS, agenda dos técnicos, estoque e garantias dos fabricantes.</p></div>
+ <div class="app">
+  <aside><a class="on">Painel</a><a>Ordens de serviço <em>8</em></a><a>Agenda</a><a>Estoque de peças</a><a>Garantias</a><a>Clientes</a></aside>
+  <div class="m">
+   <div class="kp"><div><small>OS no mês</small><b>104</b><span class="up">▲ 12%</span></div><div><small>Em andamento</small><b>47</b></div><div><small>Tempo médio</small><b>4,2 d</b></div><div><small>Satisfação</small><b>4,9</b></div></div>
+   <div class="scroll"><table><tr><th>OS</th><th>Cliente</th><th>Equipamento</th><th>Técnico</th><th>Situação</th></tr>
+    <tr><td><b>OS-4918</b></td><td>João Ribeiro</td><td>Coifa</td><td>—</td><td><span class="p p1">Aberta</span></td></tr>
+    <tr><td><b>OS-4917</b></td><td>Mariana Costa</td><td>Geladeira</td><td>Camila Rocha</td><td><span class="p p2">Aguardando peça</span></td></tr>
+    <tr><td><b>OS-4916</b></td><td>Bruno Ferreira</td><td>Ar-condicionado</td><td>Diego Martins</td><td><span class="p p4">Agendada</span></td></tr>
+    <tr><td><b>OS-4914</b></td><td>Paulo Mendes</td><td>Micro-ondas</td><td>Juliana Alves</td><td><span class="p p3">Concluída</span></td></tr></table></div>
+  </div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© Lar Reparo Assistência Técnica · empresa, marcas e dados fictícios para o esboço.</span><span>Seg. a sex., 8h–18h · Sáb., 8h–12h</span></div></footer>
+<script>
+for(const id of ['tabs','slots'])document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+</script>
+</body>
+</html>

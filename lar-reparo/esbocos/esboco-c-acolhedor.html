@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lar Reparo — Esboço C · Casa acolhedora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf2;--mint:#cdeee0;--mint2:#e9f7f0;--deep:#0f4c3a;--sun:#ffc94a;--sun2:#fff1c9;--coral:#ff8a65;--lil:#e5dcff;--ink:#1d2b26;--mut:#5d6f68;--line:#ece3d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1.04;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.tag{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--deep);color:#fff;padding:8px 16px;border-radius:99px;font-weight:700;font-size:13px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px "Bricolage Grotesque",sans-serif}
+.logo i{width:42px;height:42px;border-radius:14px;background:var(--sun);display:grid;place-items:center;font-style:normal}
+.logo svg{width:24px;height:24px;color:var(--deep)}
+nav{display:flex;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:5px}
+nav a{padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px}nav a:hover{background:var(--mint2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--deep);color:#fff;font:700 16px Nunito,sans-serif;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:#25d366;color:#08331a}
+.btn.lt{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:36px 0 70px}
+.hero h1{font-size:clamp(44px,6.4vw,82px);font-weight:800}
+.hero h1 .hl{background:linear-gradient(transparent 60%,var(--sun) 60%);padding:0 4px}
+.hero p{font-size:20px;color:var(--mut);margin:22px 0 30px;max-width:28em}
+.trust{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap}
+.trust div{display:flex;align-items:center;gap:10px;font-weight:700}
+.trust b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font:800 14px "Bricolage Grotesque",sans-serif}
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.blob{position:absolute;width:440px;height:440px;border-radius:44% 56% 62% 38%/42% 44% 56% 58%;background:var(--mint)}
+.blob.s{width:150px;height:150px;background:var(--sun);right:4%;top:4%;border-radius:50%}
+.phone{position:relative;width:300px;background:#fff;border-radius:38px;border:10px solid var(--ink);padding:16px 14px 18px;box-shadow:0 30px 60px #0f4c3a30}
+.phone .top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.phone .av{width:36px;height:36px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;font-size:13px}
+.msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4;margin-top:10px}
+.msg.in{background:var(--mint2);border-bottom-left-radius:4px}
+.msg.out{background:#dcf8c6;margin-left:auto;border-bottom-right-radius:4px}
+.msg.card{background:var(--sun2);border:2px solid var(--sun)}
+.msg small{display:block;color:var(--mut);font-size:11px;text-align:right}
+.float{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 14px 30px #0f4c3a1f;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.float.a{left:-20px;bottom:0}.float.b{right:-20px;top:0}
+@media (max-width:1180px){.float{display:none}}
+.float span{font-size:22px}
+/* sections */
+section{padding:80px 0}
+.center{text-align:center;max-width:680px;margin:0 auto 44px}
+.center h2,.h2{font-size:clamp(34px,4.4vw,54px);font-weight:800}
+.center p{color:var(--mut);font-size:19px}
+.eyebrow{display:inline-block;background:var(--lil);color:#4b2fa3;font-weight:700;font-size:13px;padding:6px 14px;border-radius:99px;margin-bottom:14px}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{border-radius:28px;padding:26px 22px;display:grid;gap:8px;transition:transform .2s;cursor:pointer}
+.svc:hover{transform:translateY(-4px) rotate(-.6deg)}
+.svc .ic{width:64px;height:64px;border-radius:20px;background:#fff;display:grid;place-items:center;margin-bottom:6px}
+.svc svg{width:36px;height:36px;color:var(--deep)}
+.svc h3{font-size:23px}.svc p{margin:0;font-size:15px;color:#3e4f49}.svc b{font-size:15px}
+.v1{background:var(--mint)}.v2{background:var(--sun2)}.v3{background:var(--lil)}.v4{background:#ffe0d6}
+/* duo */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo>div{border-radius:32px;padding:38px}
+.duo .a{background:var(--deep);color:#fff}.duo .a p{color:#c4e4d8}
+.duo .b{background:#fff;border:2px solid var(--line)}
+.duo h3{font-size:32px;margin:14px 0 10px}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:center;font-weight:600}
+.ticks li::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--sun);color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.badges{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.badges span{background:var(--mint2);border-radius:14px;padding:10px 16px;font:700 15px "Bricolage Grotesque",sans-serif}
+/* steps */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.path::before{content:"";position:absolute;top:36px;left:12%;right:12%;border-top:3px dashed var(--coral);z-index:0}
+.path div{position:relative;z-index:1;text-align:center;padding:0 8px}
+.path b{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--coral);display:grid;place-items:center;margin:0 auto 14px;font:800 28px "Bricolage Grotesque",sans-serif;color:var(--coral)}
+.path h3{font-size:21px;margin-bottom:6px}.path p{margin:0;color:var(--mut);font-size:15px}
+/* tracking */
+.trackbox{background:var(--mint2);border-radius:40px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.search{display:flex;background:#fff;border-radius:99px;padding:6px;margin-top:22px;box-shadow:0 8px 20px #0f4c3a14}
+.search input{flex:1;border:0;background:transparent;font:700 18px Nunito,sans-serif;padding:0 18px;min-width:0;outline:none}
+.status{background:#fff;border-radius:28px;padding:28px;box-shadow:0 14px 34px #0f4c3a14}
+.prog{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0 8px}
+.prog i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--deep),#2bb387);border-radius:99px}
+.stp{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-weight:700}
+.stp .on{color:var(--deep)}
+.tech{display:flex;gap:14px;align-items:center;margin-top:22px;padding:14px;background:var(--sun2);border-radius:18px}
+.tech .av{width:52px;height:52px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:800 18px "Bricolage Grotesque",sans-serif}
+/* system */
+.sys{background:var(--deep);color:#fff;border-radius:48px 48px 0 0}
+.sys .center p{color:#bfe0d3}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.col{background:#ffffff14;border-radius:24px;padding:16px;display:grid;gap:10px;align-content:start}
+.col h4{margin:0 4px 4px;font:700 15px Nunito,sans-serif;display:flex;justify-content:space-between}
+.col h4 span{background:#ffffff26;border-radius:99px;padding:0 10px}
+.os{background:#fff;color:var(--ink);border-radius:18px;padding:14px;font-size:14px;display:grid;gap:4px}
+.os b{font-family:"Bricolage Grotesque",sans-serif;font-size:16px}
+.os .r{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px}
+.os .t{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff;background:var(--coral)}
+.pl{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12px;justify-self:start}
+.pa{background:var(--mint)}.pb{background:var(--lil);color:#4b2fa3}
+footer{background:var(--deep);color:#bfe0d3;padding:0 0 40px;font-size:14px;text-align:center}
+@media (max-width:900px){nav{display:none}.hero,.duo,.trackbox{grid-template-columns:1fr}.svcs,.board{grid-template-columns:1fr 1fr}.path{grid-template-columns:1fr 1fr;row-gap:30px}.path::before{display:none}.trackbox{padding:28px}.stage{min-height:520px}.float{display:none}}
+@media (prefers-reduced-motion:reduce){.btn,.svc{transition:none}}
+</style>
+</head>
+<body>
+<span class="tag">Esboço C · Casa acolhedora</span>
+<header><div class="wrap">
+ <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="m10 15 2 2 3-4"/></svg></i>lar reparo</a>
+ <nav><a href="#servicos">Serviços</a><a href="#garantia">Garantia</a><a href="#como">Como funciona</a><a href="#acompanhar">Meu reparo</a></nav>
+ <a class="btn wa" href="#" style="min-height:46px">WhatsApp</a>
+</div></header>
+
+<main class="wrap">
+ <div class="hero">
+  <div>
+   <span class="eyebrow">🏠 Atendimento em casa, sem dor de cabeça</span>
+   <h1>Quebrou? A gente <span class="hl">resolve</span> por aí.</h1>
+   <p>Mande uma mensagem, marque o melhor horário e acompanhe tudo pelo celular. Simples assim.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn wa" href="#">Chamar no WhatsApp</a><a class="btn lt" href="#acompanhar">Ver meu reparo</a></div>
+   <div class="trust"><div><b>48h</b>até a visita</div><div><b>90d</b>de garantia</div><div><b>4,8★</b>das famílias</div></div>
+  </div>
+  <div class="stage">
+   <div class="blob"></div><div class="blob s"></div>
+   <div class="phone">
+    <div class="top"><div class="av">LR</div><div><b style="font-size:15px">Lar Reparo</b><br><small style="color:#25a35a;font-size:12px">online</small></div></div>
+    <div class="msg out">Oi! Minha geladeira parou de gelar 😟<small>09:12</small></div>
+    <div class="msg in">Oi, Mariana! Vamos te ajudar. Qual a marca e ela ainda está na garantia?<small>09:12</small></div>
+    <div class="msg out">Marca Boreal, comprei faz 8 meses<small>09:13</small></div>
+    <div class="msg card"><b>OS-4917 aberta ✅</b><br>Garantia de fábrica: sem custo pra você.<br>Visita: <b>qui., 18/12 de manhã</b><small>09:14</small></div>
+   </div>
+   <div class="float a"><span>🛠️</span>Camila está a caminho</div>
+   <div class="float b"><span>🛡️</span>Garantia validada</div>
+  </div>
+ </div>
+</main>
+
+<section id="servicos"><div class="wrap">
+ <div class="center"><span class="eyebrow">Nossos serviços</span><h2>Cuidamos dos aparelhos que fazem a casa funcionar</h2><p>Diagnóstico no local e orçamento aprovado antes de começar.</p></div>
+ <div class="svcs">
+  <div class="svc v1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="9" rx="3"/><path d="M7 17c0 1 1 2 1 3M12 17v3M17 17c0 1-1 2-1 3"/></svg></div><h3>Ar-condicionado</h3><p>Não gela, pingando, limpeza e instalação.</p><b>a partir de R$ 180</b></div>
+  <div class="svc v2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="7" r="1.6"/><rect x="7" y="12" width="10" height="6" rx="1.5"/></svg></div><h3>Fogão</h3><p>Boca, forno e acendimento automático.</p><b>a partir de R$ 120</b></div>
+  <div class="svc v3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 10h14M8 5v2M8 13v3"/></svg></div><h3>Geladeira</h3><p>Não gela, gelo demais, barulho no motor.</p><b>a partir de R$ 160</b></div>
+  <div class="svc v4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="13" r="5"/><path d="M7 5h2"/></svg></div><h3>Máquina de lavar</h3><p>Centrifugação, vazamento e painel.</p><b>a partir de R$ 150</b></div>
+ </div>
+</div></section>
+
+<section id="garantia" style="padding-top:0"><div class="wrap">
+ <div class="duo">
+  <div class="a"><span class="eyebrow" style="background:var(--sun);color:var(--deep)">Está na garantia?</span><h3>Somos assistência autorizada</h3><p>Se o seu aparelho dessas marcas está na garantia de fábrica, o conserto sai sem custo. Só precisamos da nota fiscal.</p>
+   <div class="badges"><span style="color:var(--deep)">Marca Alfa</span><span style="color:var(--deep)">Marca Boreal</span><span style="color:var(--deep)">Marca Cerro</span></div></div>
+  <div class="b"><span class="eyebrow">Qualquer outra marca</span><h3>Atendimento Lar Reparo</h3><p style="color:var(--mut)">Fora da garantia ou de outra marca? Cuidamos do mesmo jeito.</p>
+   <ul class="ticks"><li>Você aprova o orçamento antes</li><li>90 dias de garantia no conserto</li><li>Peças com nota fiscal</li><li>Pix ou cartão em até 6x</li></ul></div>
+ </div>
+</div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+ <div class="center"><span class="eyebrow">Como funciona</span><h2>Quatro passos e pronto</h2></div>
+ <div class="path">
+  <div><b>1</b><h3>Chama a gente</h3><p>Site, WhatsApp ou telefone. O número da OS chega na hora.</p></div>
+  <div><b>2</b><h3>Escolhe o horário</h3><p>Manhã ou tarde. Avisamos quando o técnico sair.</p></div>
+  <div><b>3</b><h3>Aprova o orçamento</h3><p>Direto pelo celular. Na garantia, sem custo.</p></div>
+  <div><b>4</b><h3>Fica tranquilo</h3><p>Garantia registrada no seu CPF.</p></div>
+ </div>
+</div></section>
+
+<section id="acompanhar" style="padding-top:0"><div class="wrap">
+ <div class="trackbox">
+  <div><span class="eyebrow">Meu reparo</span><h2 class="h2">Como está o seu conserto?</h2><p style="color:var(--mut)">Digite o número que mandamos no WhatsApp.</p>
+   <form class="search" onsubmit="event.preventDefault()"><input value="OS-4917" aria-label="Número da OS"><button class="btn">Ver</button></form></div>
+  <div class="status">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font:800 22px 'Bricolage Grotesque',sans-serif">Geladeira Boreal</b><br><span style="color:var(--mut)">OS-4917 · não gela</span></div><span class="pl pb">Garantia de fábrica</span></div>
+   <div class="prog"><i></i></div>
+   <div class="stp"><span class="on">Recebida</span><span class="on">Visita</span><span class="on">Peça a caminho</span><span>Pronto!</span></div>
+   <div class="tech"><div class="av">CR</div><div><b>Camila Rocha</b> é a sua técnica<br><span style="color:var(--mut);font-size:15px">A peça chega até 19/12. Ela volta pra finalizar 💛</span></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sys"><div class="wrap">
+ <div class="center"><span class="eyebrow" style="background:var(--sun);color:var(--deep)">Por dentro · sistema da equipe</span><h2>O quadro das ordens de serviço</h2><p>Arraste os cartões entre as etapas. Cada mudança avisa o cliente.</p></div>
+ <div class="board">
+  <div class="col"><h4>Abertas <span>8</span></h4>
+   <div class="os"><b>OS-4915 · Fogão</b>Elaine Gomes · Vila Nova<div class="r"><span class="pl pa">Própria</span><span>sem técnico</span></div></div>
+   <div class="os"><b>OS-4918 · Coifa</b>João Ribeiro · Centro<div class="r"><span class="pl pa">Própria</span><span>hoje</span></div></div></div>
+  <div class="col"><h4>Agendadas <span>12</span></h4>
+   <div class="os"><b>OS-4916 · Ar-cond.</b>Bruno Ferreira · Boa Vista<div class="r"><span class="pl pa">Própria</span><span class="t">DM</span></div></div></div>
+  <div class="col"><h4>Aguardando peça <span>6</span></h4>
+   <div class="os"><b>OS-4917 · Geladeira</b>Mariana Costa · Bela Vista<div class="r"><span class="pl pb">Autorizada</span><span class="t">CR</span></div></div>
+   <div class="os"><b>OS-4902 · Micro-ondas</b>Karina Santos · São José<div class="r"><span class="pl pb">Autorizada</span><span class="t">RS</span></div></div></div>
+  <div class="col"><h4>Concluídas <span>21</span></h4>
+   <div class="os"><b>OS-4914 · Micro-ondas</b>Paulo Mendes · Centro<div class="r"><span>⭐ 10</span><span class="t">JA</span></div></div></div>
+ </div>
+</div></section>
+<footer>Lar Reparo Assistência Técnica · empresa, marcas e dados fictícios para o esboço.</footer>
+</body>
+</html>
